@@ -40,15 +40,12 @@ packages = ["pyrfc3339"]
 
 [tool.setuptools_scm]
 
-[tool.mypy]
-strict = true
-
 [tool.coverage.run]
 omit = ["pyrfc3339/tests/*"]
 
 [tool.tox]
 requires = ["tox>=4"]
-env_list = ["ruff-lint", "ty", "ruff-format", "3.11", "3.12", "3.13", "3.14", "3.15"]
+env_list = ["coverage-clean", "ruff-lint", "ty", "ruff-format", "3.11", "3.12", "3.13", "3.14", "3.15", "coverage-report"]
 skip_missing_interpreters = true
 
 [tool.tox.gh.python]
@@ -66,7 +63,19 @@ commands = [["pytest",
     "--doctest-modules",
     "--doctest-continue-on-failure",
     "--cov=pyrfc3339",
+    "--cov-append",
+    "--cov-report=",
     "."]]
+
+[tool.tox.env.coverage-clean]
+skip_install = true
+deps = ["coverage"]
+commands = [["coverage", "erase"]]
+
+[tool.tox.env.coverage-report]
+skip_install = true
+deps = ["coverage"]
+commands = [["coverage", "report", "--show-missing"], ["coverage", "html"]]
 
 [tool.tox.env.ty]
 skip_install = true
