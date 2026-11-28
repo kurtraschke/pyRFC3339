@@ -1,6 +1,16 @@
 Changelog
 =========
 
+2.1.2 (2026-11-28)
+------------------
+
+- Update ``README`` to clarify that this package does nothing special
+  which cannot be done by :mod:`datetime` and :mod:`zoneinfo` and has been
+  made irrelevant by improvements to the Python standard library.
+- Simplify logic to eliminate all uses of regular expressions (except in some tests).
+- Simplify logic to eliminate the ``pyrfc3339.utils`` module.
+
+
 2.1.1 (2026-10-10)
 ------------------
 
