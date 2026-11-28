@@ -39,7 +39,7 @@ def parse(timestamp: str, utc: bool = False, produce_naive: bool = False) -> dat
     >>> parse('2009-01-01T06:01:02-00:00', produce_naive=True)
     datetime.datetime(2009, 1, 1, 6, 1, 2)
 
-    >>> parse('2009-01-01T06:01:02-04:00', produce_naive=True) # doctest: +IGNORE_EXCEPTION_DETAIL
+    >>> parse('2009-01-01T06:01:02-04:00', produce_naive=True)
     Traceback (most recent call last):
     ...
     ValueError: cannot produce a naive datetime from a local timestamp
