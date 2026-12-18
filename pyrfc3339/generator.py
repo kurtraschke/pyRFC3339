@@ -67,7 +67,7 @@ def generate(
 
     """
 
-    if dt.tzinfo is None:
+    if dt.utcoffset() is None:
         if accept_naive:
             if utc:
                 dt = dt.replace(tzinfo=UTC)

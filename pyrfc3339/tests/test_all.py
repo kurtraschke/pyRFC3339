@@ -5,13 +5,23 @@ Test suite for pyRFC3339.
 
 import unittest
 import zoneinfo
-from datetime import UTC, datetime
+from datetime import UTC, datetime, tzinfo
 from zoneinfo import ZoneInfo
 
 from pyrfc3339 import generate, parse
 
 
 class TestCore(unittest.TestCase):
+    def test_tzinfo_without_offset(self):
+        class NoOffset(tzinfo):
+            def utcoffset(self, dt):
+                return None
+
+        dt = datetime(2020, 1, 2, tzinfo=NoOffset())
+        with self.assertRaises(ValueError):
+            generate(dt, utc=False)
+        self.assertEqual(generate(dt, accept_naive=True), "2020-01-02T00:00:00Z")
+
     """
     This test case contains tests to address cases not tested in the doctests,
     as well as additional tests for end-to-end verification.
